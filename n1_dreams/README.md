@@ -69,12 +69,33 @@ data em formato DDMMAA (ex.: `010126.py` = código trabalhado em 01/01/2026).
 - `151026.py`: a página continha o código duas vezes, coladas sem quebra de linha; o arquivo guarda a cópia 1. A cópia 2 difere nos mesmos 7 pontos da cópia 2 de `141026.py` (ângulos -85/85; graus_recuo 1000; muro "esquerda"; saida 300/300/45 e lado "direita"; secção C recuo 360/giro 180; final `main()` fechado).
 - `28082026.py`: **byte-idêntico a `27082026.py`** (mesmo md5); salvo como arquivo próprio para manter o histórico completo, como foi feito com `040926.py`/`050926.py`.
 
+## Desafios (pasta `desafios/`)
+
+As 6 páginas de desafios sob N1_DREAMS, copiadas na íntegra em 10/12/2026:
+
+| Arquivo | Linhas | Fonte |
+|---|---|---|
+| `desafio_frente_tras.py` | 762 | https://dontpad.com/EDUSESC_WENDELL/N1_DREAMS/desafio_frente_tras |
+| `desafio_frente_tras2.0.py` | 892 | https://dontpad.com/EDUSESC_WENDELL/N1_DREAMS/desafio_frente_tras2.0 |
+| `desafio_objeto.py` | 637 | https://dontpad.com/EDUSESC_WENDELL/N1_DREAMS/desafio_objeto |
+| `desafio_verde_360.py` | 850 | https://dontpad.com/EDUSESC_WENDELL/N1_DREAMS/desafio_verde_360 |
+| `desafio_vermelho_360.py` | 856 | https://dontpad.com/EDUSESC_WENDELL/N1_DREAMS/desafio_vermelho_360 |
+| `obstaculo_360.py` | 786 | https://dontpad.com/EDUSESC_WENDELL/N1_DREAMS/obstaculo_360 |
+
+Notas:
+
+- `desafio_frente_tras.py`: variante de mapeamento geométrico direcional em grade; o movimento inicial de frente e trás se repete 13 vezes em `main()`.
+- `desafio_frente_tras2.0.py`: mesma base, mas o movimento inicial é feito só 2 vezes (o comentário e o print ainda dizem 13) e o PID do ESTADO 6 está dentro do ramo `else`.
+- `desafio_objeto.py`: sem desvio em "C" — no ESTADO 3 o robô só marca `objeto_lido = True` e gira 180°; no preto/preto, para de vez se já leu um objeto.
+- `desafio_verde_360.py`: versão muito comentada; na 3ª ocorrência de verde duplo o robô faz uma "dança" (IMAGE_HEART, beeps de 523/659/784 Hz e giros de 90°, -180° e 90°) antes da meia-volta.
+- `desafio_vermelho_360.py`: a página continha o código duas vezes, coladas sem quebra de linha; o arquivo guarda a cópia 1. A cópia 2 difere em 7 pontos: sem o cabeçalho de título; CFG_LIMAO ângulos -85/85 (cópia 1: -75/75); CFG_MISSAO → area_missao `graus_recuo` 1000 (cópia 1: 1040); CFG_MISSAO → muro `lado_giro` "esquerda" (cópia 1: "direita"); CFG_MISSAO → saida `vel_maxima` 300, `graus_recuo_objeto` 300, `angulo_giro_objeto` 45 (cópia 1: 400, 450, 58); em missao() secção C, recuo 360 e giro 180 (cópia 1: recuo 180 e giro 90); em main() ESTADO 1, a cópia 2 não tem o bloco `for i in range(1):` com giros de 360°/-360°.
+- `obstaculo_360.py`: o código aparece uma só vez na página; termina em `runloop.run(main())` simples, sem comentário final.
+
 ## Observações
 
 - `020926.py`: a página trazia o código duas vezes, idêntico e colado numa só linha; o arquivo guarda uma cópia só.
 - `040926.py`: cópia fiel do original, que contém erros de sintaxe na própria página (falta `:` em `elif abs(erro) > 35` e falta `*` em `cfg_segue_linha["freio"]derivada`); por isso este arquivo não compila como está. Nada foi corrigido — a correção fica para revisão do Wendell.
-- As demais versões ainda estão sendo copiadas em lotes, com o texto integral e
-  exato de cada página do Dontpad.
+- As 43 versões datadas e as 6 páginas de desafios já foram copiadas na íntegra. Ainda faltam, do Dontpad: os códigos COB_OBJETIVO (LEGO_SPIKE e RCU já copiados localmente em `../cob_objetivo/`, a publicar no GitHub), o fragmento EV3DEV, os links da página PROVA e as subpáginas de EQUIPES/EV3DEV/LEGO_SPIKE.
 
 Os códigos foram copiados verbatim das páginas do Dontpad, sem edição,
 reformatação ou resumo. Os Dontpads só serão excluídos depois que todas as
